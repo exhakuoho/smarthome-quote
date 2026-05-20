@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RMD LAB 智慧家庭系統規劃估價單</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --card: #0d1b2e;
+      --card2: #111f35;
+      --text: #f4f7fb;
+      --muted: #aab7c7;
+      --line: rgba(255,255,255,.12);
+      --blue: #4da3ff;
+      --cyan: #75f1ff;
+      --orange: #ffb15c;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(77,163,255,.25), transparent 35%),
+        radial-gradient(circle at top left, rgba(117,241,255,.12), transparent 30%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(14px);
+      background: rgba(7,17,31,.78);
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .hero {
+      padding: 84px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .tag {
+      display: inline-flex;
+      border: 1px solid rgba(117,241,255,.35);
+      color: var(--cyan);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      background: rgba(117,241,255,.06);
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 64px);
+      line-height: 1.1;
+      margin: 20px 0 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 18px;
+      max-width: 680px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-weight: 700;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      border: 0;
+      color: white;
+      box-shadow: 0 16px 40px rgba(37,99,235,.28);
+    }
+
+    .dashboard {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.25);
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+    }
+
+    .metric small {
+      color: var(--muted);
+      display: block;
+    }
+
+    .metric strong {
+      font-size: 28px;
+      color: var(--white);
+    }
+
+    section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .section-title p {
+      max-width: 520px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: rgba(13,27,46,.88);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plan-card.featured {
+      border-color: rgba(77,163,255,.7);
+      box-shadow: 0 0 0 1px rgba(77,163,255,.15), 0 24px 60px rgba(37,99,235,.16);
+    }
+
+    .plan-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(77,163,255,.16), transparent 45%);
+      pointer-events: none;
+    }
+
+    .plan-card h3 {
+      font-size: 24px;
+      margin: 0 0 6px;
+    }
+
+    .plan-card .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 18px;
+      color: var(--cyan);
+    }
+
+    .plan-card ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .plan-card li {
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      color: #dce8f6;
+    }
+
+    .plan-card li:last-child {
+      border-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      color: #111827;
+      background: var(--orange);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .tables {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(13,27,46,.88);
+      border: 1px solid var(--line);
+      overflow: hidden;
+      border-radius: 18px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      text-align: left;
+    }
+
+    th {
+      color: var(--cyan);
+      background: rgba(255,255,255,.05);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .quote-form {
+      background: rgba(13,27,46,.88);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 14px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .notice {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 12px;
+    }
+
+    footer {
+      padding: 36px 0;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .plans,
+      .tables,
+      .quote-form {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 42px 0;
+      }
+    }
+
+    @media print {
+      header, .hero-actions, footer {
+        display: none;
+      }
+
+      body {
+        background: white;
+        color: black;
+      }
+
+      .plan-card, table, .quote-form, .dashboard {
+        background: white;
+        color: black;
+        border: 1px solid #999;
+        box-shadow: none;
+      }
+
+      .price, th {
+        color: black;
+      }
+
+      .plan-card li, .section-title p, .hero p, .notice, label {
+        color: #333;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">RMD LAB</div>
+      <nav class="nav-links">
+        <a href="#plans">方案</a>
+        <a href="#addons">加購</a>
+        <a href="#quote">估價單</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">智慧家庭到府規劃｜MVP 服務方案</span>
+          <h1>把智慧家庭的麻煩，壓縮成一份清楚方案。</h1>
+          <p>
+            從套房入門、全屋控制到長照守護，RMD LAB 提供設備規劃、到府安裝、情境設定與後續擴充建議。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#plans">查看方案</a>
+            <a class="btn" href="#quote">填寫客戶估價資料</a>
+          </div>
+        </div>
+
+        <div class="dashboard">
+          <div class="metric">
+            <div>
+              <small>START 入門智慧方案</small>
+              <strong>NT$10,000 起</strong>
+            </div>
+          </div>
+          <div class="metric">
+            <div>
+              <small>LIFE 全屋智慧方案</small>
+              <strong>NT$20,000 起</strong>
+            </div>
+          </div>
+          <div class="metric">
+            <div>
+              <small>CARE 長照守護方案</small>
+              <strong>NT$30,000 起</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
+        <div class="section-title">
+          <h2>三種標準方案</h2>
+          <p>工程師可依現場坪數、開關數量、感測需求與網路狀態調整最終報價。</p>
+        </div>
+
+        <div class="plans">
+          <article class="plan-card">
+            <h3>START 入門智慧方案</h3>
+            <div class="subtitle">套房、小坪數、租屋族入門</div>
+            <div class="price">NT$10,000 起</div>
+            <ul>
+              <li>智慧紅外線控制器 × 1</li>
+              <li>人體／門窗感測器 × 2</li>
+              <li>智慧開關 × 2</li>
+              <li>基礎情境設定 × 1 式</li>
+              <li>到府安裝與規劃 × 1 式</li>
+            </ul>
+          </article>
+
+          <article class="plan-card featured">
+            <span class="badge">推薦方案</span>
+            <h3>LIFE 全屋智慧方案</h3>
+            <div class="subtitle">家庭住宅、客廳＋房間整合</div>
+            <div class="price">NT$20,000 起</div>
+            <ul>
+              <li>Home Jarvis 智慧主機 × 1</li>
+              <li>智慧紅外線控制器 × 2</li>
+              <li>人體／門窗感測器 × 4</li>
+              <li>智慧開關 × 4</li>
+              <li>基礎情境設定 × 1 式</li>
+              <li>到府安裝與規劃 × 1 式</li>
+            </ul>
+          </article>
+
+          <article class="plan-card">
+            <h3>CARE 長照守護方案</h3>
+            <div class="subtitle">長輩住宅、獨居空間、遠端照護</div>
+            <div class="price">NT$30,000 起</div>
+            <ul>
+              <li>Home Jarvis 智慧主機 × 1</li>
+              <li>人體感測器 × 6</li>
+              <li>智慧開關 × 4</li>
+              <li>環境感測器 × 2</li>
+              <li>智慧夜間照明設定 × 1 式</li>
+              <li>異常通知設定 × 1 式</li>
+              <li>到府安裝與規劃 × 1 式</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="addons">
+      <div class="container">
+        <div class="section-title">
+          <h2>加購與擴充項目</h2>
+          <p>基礎方案之外，可依客戶需求追加設備或客製化智慧情境。</p>
+        </div>
+
+        <div class="tables">
+          <table>
+            <thead>
+              <tr>
+                <th>加購項目</th>
+                <th>價格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>智慧開關加購</td><td>NT$600～1,000</td></tr>
+              <tr><td>人體感測器加購</td><td>NT$300</td></tr>
+              <tr><td>門窗感測器加購</td><td>NT$300</td></tr>
+              <tr><td>紅外線控制器加購</td><td>NT$500</td></tr>
+              <tr><td>智慧窗簾系統</td><td>NT$3,000 起</td></tr>
+            </tbody>
+          </table>
+
+          <table>
+            <thead>
+              <tr>
+                <th>系統服務</th>
+                <th>價格</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>AI 語音控制模組</td><td>NT$2,000 起</td></tr>
+              <tr><td>Home Assistant 客製化情境</td><td>NT$1,500 起</td></tr>
+              <tr><td>Zigbee／Matter 擴充</td><td>依需求報價</td></tr>
+              <tr><td>網路環境調整</td><td>依現場評估</td></tr>
+              <tr><td>後續維護服務</td><td>依合約報價</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="quote">
+      <div class="container">
+        <div class="section-title">
+          <h2>現場估價資料</h2>
+          <p>此區可由工程師現場填寫，列印時會保留表單欄位，方便客戶簽核。</p>
+        </div>
+
+        <form class="quote-form">
+          <div>
+            <label>客戶姓名</label>
+            <input type="text" placeholder="請填寫客戶姓名" />
+          </div>
+          <div>
+            <label>聯絡電話</label>
+            <input type="text" placeholder="請填寫聯絡電話" />
+          </div>
+          <div class="full">
+            <label>安裝地址</label>
+            <input type="text" placeholder="請填寫安裝地址" />
+          </div>
+          <div>
+            <label>選擇方案</label>
+            <select>
+              <option>START 入門智慧方案｜NT$10,000 起</option>
+              <option>LIFE 全屋智慧方案｜NT$20,000 起</option>
+              <option>CARE 長照守護方案｜NT$30,000 起</option>
+            </select>
+          </div>
+          <div>
+            <label>預估總金額</label>
+            <input type="text" placeholder="NT$" />
+          </div>
+          <div class="full">
+            <label>現場備註與加購項目</label>
+            <textarea placeholder="例如：加購 2 個智慧開關、1 組窗簾、客製睡眠模式等"></textarea>
+          </div>
+          <div>
+            <label>客戶簽名</label>
+            <input type="text" placeholder="簽名欄" />
+          </div>
+          <div>
+            <label>工程師簽名</label>
+            <input type="text" placeholder="簽名欄" />
+          </div>
+        </form>
+        <p class="notice">備註：以上價格為 MVP 階段規劃報價，實際金額依現場環境、設備數量與客製化需求調整。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">RMD LAB｜智慧家庭系統規劃服務</div>
+  </footer>
+</body>
+</html>
